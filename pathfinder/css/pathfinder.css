@@ -1,0 +1,190 @@
+:root {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --text: #1f2330;
+  --muted: #667085;
+  --border: #d7dbe5;
+  --primary: #3b5bdb;
+  --primary-text: #ffffff;
+
+  --cell-empty: #ffffff;
+  --cell-line: #e3e6ee;
+  --cell-wall: #2b3040;
+  --cell-visited: #a5d8ff;
+  --cell-frontier: #74c0fc;
+  --cell-path: #ffd43b;
+  --cell-start: #2f9e44;
+  --cell-end: #e03131;
+  --cell-mud: #d9b99b;
+  --mud-dot: #7f5539;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161d;
+    --panel: #1d2029;
+    --text: #e6e8ee;
+    --muted: #9aa1b2;
+    --border: #343948;
+    --primary: #5c7cfa;
+
+    --cell-empty: #1d2029;
+    --cell-line: #2a2e3a;
+    --cell-wall: #c1c6d4;
+    --cell-visited: #1c4e80;
+    --cell-path: #fab005;
+    --cell-mud: #5c4033;
+    --mud-dot: #c49a6c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem 0;
+}
+
+.topbar h1 { margin: 0; font-size: 1.4rem; }
+.topbar .home { color: var(--primary); text-decoration: none; }
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+/* ---------- 控制列 ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+select, button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.brush {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.9rem;
+}
+
+.brush legend {
+  float: left;
+  margin-right: 0.2rem;
+  color: var(--muted);
+}
+
+.brush label { color: var(--text); gap: 0.25rem; cursor: pointer; }
+
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+button:disabled, select:disabled, input:disabled { opacity: 0.5; cursor: not-allowed; }
+.brush label:has(input:disabled) { cursor: not-allowed; }
+
+/* ---------- 統計 ---------- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.stats div { display: flex; gap: 0.4rem; align-items: baseline; }
+.stats span { color: var(--muted); font-size: 0.85rem; }
+.stats strong { font-variant-numeric: tabular-nums; }
+.message { margin: 0; color: var(--cell-end); font-size: 0.9rem; }
+
+/* ---------- 地圖 ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  border: 1px solid var(--border);
+  background: var(--cell-line);
+  gap: 1px;
+  user-select: none;
+}
+
+.cell {
+  aspect-ratio: 1;
+  background: var(--cell-empty);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+/* 只改 background-color，泥地的點點（background-image）在探索/路徑時仍看得到 */
+.cell.mud {
+  background-color: var(--cell-mud);
+  background-image: radial-gradient(var(--mud-dot) 22%, transparent 26%);
+  background-size: 50% 50%;
+}
+.cell.wall { background-color: var(--cell-wall); }
+.cell.visited { background-color: var(--cell-visited); }
+.cell.path { background-color: var(--cell-path); }
+.cell.start { background-color: var(--cell-start); cursor: grab; }
+.cell.end { background-color: var(--cell-end); cursor: grab; }
+.grid.locked .cell { cursor: default; }
+
+.grid .cell.visited { animation: pop 0.3s ease; }
+.grid .cell.path { animation: pop 0.3s ease; }
+
+@keyframes pop {
+  0% { transform: scale(0.4); background-color: var(--cell-frontier); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 圖例 ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend li { display: flex; align-items: center; gap: 0.4rem; }
+.legend .cell { width: 14px; border: 1px solid var(--border); }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathfinder</title>
+  <link rel="stylesheet" href="./css/pathfinder.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>尋路 / 迷宮視覺化</h1>
+    <a class="home" href="../">← 回首頁</a>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="控制列">
+      <label>
+        演算法
+        <select id="algorithm" disabled>
+          <option value="bfs">BFS 廣度優先（不看權重）</option>
+          <option value="dfs">DFS 深度優先（不看權重）</option>
+          <option value="dijkstra">Dijkstra</option>
+          <option value="astar" selected>A*</option>
+        </select>
+      </label>
+      <button id="run" class="primary" type="button" disabled>開始尋路</button>
+      <button id="pause" type="button" disabled>暫停</button>
+
+      <fieldset class="brush">
+        <legend>筆刷</legend>
+        <label><input type="radio" name="brush" value="wall" checked disabled> 牆</label>
+        <label><input type="radio" name="brush" value="mud" disabled> 泥地 ×5</label>
+      </fieldset>
+
+      <label>
+        迷宮
+        <select id="maze" disabled>
+          <option value="backtracker">DFS 回溯</option>
+          <option value="prim">隨機 Prim</option>
+        </select>
+      </label>
+      <button id="gen-maze" type="button" disabled>產生迷宮</button>
+
+      <label>
+        速度
+        <input id="speed" type="range" min="1" max="10" value="6" disabled>
+      </label>
+      <button id="clear-path" type="button" disabled>清除路徑</button>
+      <button id="clear-all" type="button" disabled>全部清空</button>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div><span>探索格數</span><strong id="stat-visited">–</strong></div>
+      <div><span>路徑長度</span><strong id="stat-path">–</strong></div>
+      <div><span>路徑成本</span><strong id="stat-cost">–</strong></div>
+      <div><span>計算耗時</span><strong id="stat-ms">–</strong></div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <div id="grid" class="grid" role="grid" aria-label="地圖"></div>
+
+    <ul class="legend">
+      <li><i class="cell start"></i>起點（可拖曳）</li>
+      <li><i class="cell end"></i>終點（可拖曳）</li>
+      <li><i class="cell wall"></i>牆（按住拖曳繪製/擦除）</li>
+      <li><i class="cell mud"></i>泥地（進入成本 5）</li>
+      <li><i class="cell visited"></i>已探索</li>
+      <li><i class="cell path"></i>最短路徑</li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -3,12 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Main Page</title>
+  <title>WebUI Lab</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main>
-    <h1>This is test</h1>
+    <header>
+      <p class="eyebrow">WEB PROGRAMMING</p>
+      <h1>WebUI Lab</h1>
+    </header>
+
+    <nav aria-label="專案">
+      <a class="project" href="./pathfinder/">
+        <svg class="preview" viewBox="0 0 208 130" aria-hidden="true">
+          <!-- 示意地圖：綠色起點沿黃色路徑繞過牆抵達紅色終點 -->
+          <g>
+            <rect class="v" x="0" y="0" /><rect class="w" x="26" y="0" /><rect class="v" x="52" y="0" /><rect class="v" x="78" y="0" /><rect x="104" y="0" /><rect x="130" y="0" /><rect x="156" y="0" /><rect x="182" y="0" />
+            <rect class="v" x="0" y="26" /><rect class="w" x="26" y="26" /><rect class="p" x="52" y="26" /><rect class="p" x="78" y="26" /><rect class="p" x="104" y="26" /><rect class="p" x="130" y="26" /><rect x="156" y="26" /><rect x="182" y="26" />
+            <rect class="s" x="0" y="52" /><rect class="p" x="26" y="52" /><rect class="p" x="52" y="52" /><rect class="w" x="78" y="52" /><rect class="w" x="104" y="52" /><rect class="p" x="130" y="52" /><rect x="156" y="52" /><rect x="182" y="52" />
+            <rect class="v" x="0" y="78" /><rect class="v" x="26" y="78" /><rect class="v" x="52" y="78" /><rect class="w" x="78" y="78" /><rect x="104" y="78" /><rect class="p" x="130" y="78" /><rect class="p" x="156" y="78" /><rect class="t" x="182" y="78" />
+            <rect class="v" x="0" y="104" /><rect class="v" x="26" y="104" /><rect class="v" x="52" y="104" /><rect class="w" x="78" y="104" /><rect x="104" y="104" /><rect x="130" y="104" /><rect x="156" y="104" /><rect x="182" y="104" />
+          </g>
+        </svg>
+        <div class="info">
+          <h2>尋路 / 迷宮視覺化</h2>
+          <p>在格子上畫牆、鋪泥地，看 BFS、DFS、Dijkstra、A* 怎麼一步步找到路。</p>
+          <span class="go">進入 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </nav>
   </main>
 </body>
 </html>
