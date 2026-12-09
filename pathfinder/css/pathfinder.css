@@ -166,12 +166,25 @@ button:disabled, select:disabled, input:disabled { opacity: 0.5; cursor: not-all
 .cell.end { background-color: var(--cell-end); cursor: grab; }
 .grid.locked .cell { cursor: default; }
 
-.grid .cell.visited { animation: pop 0.3s ease; }
-.grid .cell.path { animation: pop 0.3s ease; }
+/*
+ * 探索和路徑各用一個動畫，起訖顏色都寫死：
+ * - 名稱不同，格子在探索動畫還沒播完就變成路徑時，會重新播放路徑動畫
+ * - 結束色寫死，不靠瀏覽器去抓底下的顏色（之前會停在「已探索」色）
+ * - 這兩種格子不套用 background-color 的 transition，避免和動畫互相干擾
+ */
+.grid .cell.visited,
+.grid .cell.path { transition: none; }
+.grid .cell.visited { animation: pop-visited 0.3s ease; }
+.grid .cell.path { animation: pop-path 0.3s ease; }
 
-@keyframes pop {
+@keyframes pop-visited {
   0% { transform: scale(0.4); background-color: var(--cell-frontier); }
-  100% { transform: scale(1); }
+  100% { transform: scale(1); background-color: var(--cell-visited); }
+}
+
+@keyframes pop-path {
+  0% { transform: scale(0.4); background-color: var(--cell-path); }
+  100% { transform: scale(1); background-color: var(--cell-path); }
 }
 
 /* ---------- 圖例 ---------- */

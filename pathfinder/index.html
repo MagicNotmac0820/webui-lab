@@ -17,37 +17,37 @@
     <section class="controls" aria-label="控制列">
       <label>
         演算法
-        <select id="algorithm" disabled>
+        <select id="algorithm">
           <option value="bfs">BFS 廣度優先（不看權重）</option>
           <option value="dfs">DFS 深度優先（不看權重）</option>
           <option value="dijkstra">Dijkstra</option>
           <option value="astar" selected>A*</option>
         </select>
       </label>
-      <button id="run" class="primary" type="button" disabled>開始尋路</button>
+      <button id="run" class="primary" type="button">開始尋路</button>
       <button id="pause" type="button" disabled>暫停</button>
 
       <fieldset class="brush">
         <legend>筆刷</legend>
-        <label><input type="radio" name="brush" value="wall" checked disabled> 牆</label>
-        <label><input type="radio" name="brush" value="mud" disabled> 泥地 ×5</label>
+        <label><input type="radio" name="brush" value="wall" checked> 牆</label>
+        <label><input type="radio" name="brush" value="mud"> 泥地 ×5</label>
       </fieldset>
 
       <label>
         迷宮
-        <select id="maze" disabled>
+        <select id="maze">
           <option value="backtracker">DFS 回溯</option>
           <option value="prim">隨機 Prim</option>
         </select>
       </label>
-      <button id="gen-maze" type="button" disabled>產生迷宮</button>
+      <button id="gen-maze" type="button">產生迷宮</button>
 
       <label>
         速度
-        <input id="speed" type="range" min="1" max="10" value="6" disabled>
+        <input id="speed" type="range" min="1" max="10" value="6">
       </label>
-      <button id="clear-path" type="button" disabled>清除路徑</button>
-      <button id="clear-all" type="button" disabled>全部清空</button>
+      <button id="clear-path" type="button">清除路徑</button>
+      <button id="clear-all" type="button">全部清空</button>
     </section>
 
     <section class="stats" aria-live="polite">
@@ -66,7 +66,7 @@
       <li><i class="cell wall"></i>牆（按住拖曳繪製/擦除）</li>
       <li><i class="cell mud"></i>泥地（進入成本 5）</li>
       <li><i class="cell visited"></i>已探索</li>
-      <li><i class="cell path"></i>最短路徑</li>
+      <li><i class="cell path"></i>找到的路徑</li>
     </ul>
   </main>
 </body>
