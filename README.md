@@ -25,6 +25,13 @@ Web Programming課程實作專案。
 ## 本機執行
 需要 Node.js 20 以上，不需要安裝任何套件。
 ```bash
-npm run dev   # http://localhost:7777/pathfinder/
+npm run dev   # 只給本機看：http://localhost:7777/
 npm test      # 執行演算法測試
 ```
+
+## 公開部署
+課程 IIS 反向代理會把 `https://demo.wke.csie.ncnu.edu.tw/s113321078/` 轉到 `http://<本機 IP>:7777/`。
+```bash
+npm start     # 綁定 0.0.0.0:7777，讓 IIS 連得進來
+```
+頁面裡的路徑都是相對路徑，伺服器補斜線的轉址也是相對路徑，所以在 `/s113321078/` 前綴下也能正常載入。

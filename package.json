@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.js",
+    "start": "node scripts/serve.js --host 0.0.0.0",
     "test": "node --test"
   }
 }

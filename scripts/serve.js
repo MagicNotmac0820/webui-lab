@@ -1,4 +1,6 @@
-// 本機開發用的靜態檔案伺服器（不需要安裝任何套件）：npm run dev
+// 靜態檔案伺服器（不需要安裝任何套件）
+//   npm run dev    只給本機看：http://localhost:7777/
+//   npm start      綁定 0.0.0.0，讓 IIS 反向代理（https://demo.wke.csie.ncnu.edu.tw/s113321078/）連得進來
 // ES module 的 <script type="module"> 不能從 file:// 載入，所以要經過 HTTP。
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -6,6 +8,9 @@ import { extname, join, resolve, sep } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const port = Number(process.env.PORT ?? 7777);
+// --host 0.0.0.0 或 HOST=0.0.0.0 → 接受外部連線；預設只接受本機
+const hostArg = process.argv.indexOf('--host');
+const host = hostArg > -1 ? process.argv[hostArg + 1] : (process.env.HOST ?? '127.0.0.1');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -32,7 +37,10 @@ createServer(async (req, res) => {
   try {
     if ((await stat(file)).isDirectory()) {
       if (!pathname.endsWith('/')) {
-        res.writeHead(301, { Location: `${pathname}/` }).end();
+        // 用相對路徑轉址：經過 IIS 時瀏覽器看到的是 /s113321078/pathfinder，
+        // 寫成絕對路徑 /pathfinder/ 會把學號前綴弄丟
+        const last = pathname.split('/').pop();
+        res.writeHead(301, { Location: `${encodeURIComponent(last)}/` }).end();
         return;
       }
       file = join(file, 'index.html');
@@ -42,6 +50,10 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end('Not found');
   }
-}).listen(port, '127.0.0.1', () => {
-  console.log(`http://localhost:${port}/pathfinder/`);
+}).listen(port, host, () => {
+  console.log(`listening on ${host}:${port}`);
+  console.log(`  本機：http://localhost:${port}/`);
+  if (host !== '127.0.0.1' && host !== 'localhost') {
+    console.log('  公開：https://demo.wke.csie.ncnu.edu.tw/s113321078/');
+  }
 });
