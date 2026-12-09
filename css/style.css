@@ -67,11 +67,6 @@ h1 {
   line-height: 1.1;
 }
 
-.subtitle {
-  margin: 0.6rem 0 0;
-  color: var(--muted);
-}
-
 /* ---------- 專案卡片 ---------- */
 .project {
   display: flex;

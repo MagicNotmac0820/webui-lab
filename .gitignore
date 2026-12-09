@@ -1,4 +1,5 @@
 node_modules/
+.venv/
 
 dist/
 build/
@@ -13,3 +14,8 @@ Thumbs.db
 
 *.log
 npm-debug.log*
+
+# 課程講義、筆記與簡報（大型二進位檔不進 git）
+*.pptx
+tmp.md
+web*.md
