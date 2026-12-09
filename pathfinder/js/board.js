@@ -4,6 +4,24 @@ const key = (r, c) => `${r},${c}`;
 
 export const MUD_COST = 5;
 
+// 兩格之間的直線（Bresenham），包含頭尾，每一步只走上下左右其中一格，畫出來的牆不會斜著漏縫
+function line([r0, c0], [r1, c1]) {
+  const out = [[r0, c0]];
+  const dr = Math.abs(r1 - r0);
+  const dc = Math.abs(c1 - c0);
+  const sr = Math.sign(r1 - r0);
+  const sc = Math.sign(c1 - c0);
+  let err = dc - dr;
+  let r = r0;
+  let c = c0;
+  while (r !== r1 || c !== c1) {
+    // 每次只往一個方向走一格（四連通），斜線也會畫成連續的階梯
+    if (err > 0 || (err === 0 && dc >= dr)) { c += sc; err -= dr; } else { r += sr; err += dc; }
+    out.push([r, c]);
+  }
+  return out;
+}
+
 export class Board {
   constructor(el, rows, cols) {
     this.el = el;
@@ -117,6 +135,7 @@ export class Board {
 
   bindPointer() {
     let mode = null; // 'draw' | 'erase' | 'start' | 'end'
+    let last = null; // 上一次處理到的格子
 
     const cellFromEvent = (e) => {
       // 拖曳時 e.target 固定是按下的那一格，所以改用座標找格子
@@ -154,12 +173,20 @@ export class Board {
       }
       this.el.setPointerCapture(e.pointerId);
       apply(pos);
+      last = pos;
     });
 
     this.el.addEventListener('pointermove', (e) => {
       if (!mode) return;
       const pos = cellFromEvent(e);
-      if (pos) apply(pos);
+      if (!pos || (pos[0] === last[0] && pos[1] === last[1])) return;
+      if (mode === 'start' || mode === 'end') {
+        apply(pos);
+      } else {
+        // 滑鼠移動很快時，兩次事件之間會跳過好幾格：沿直線把中間的格子補畫起來
+        for (const p of line(last, pos).slice(1)) apply(p);
+      }
+      last = pos;
     });
 
     const stop = () => { mode = null; };
