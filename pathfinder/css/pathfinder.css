@@ -145,6 +145,7 @@ button:disabled, select:disabled, input:disabled { opacity: 0.5; cursor: not-all
   background: var(--cell-line);
   gap: 1px;
   user-select: none;
+  touch-action: none;
 }
 
 .cell {
